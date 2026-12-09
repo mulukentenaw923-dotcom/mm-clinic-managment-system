@@ -1,0 +1,64 @@
+import { useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+
+export default function LoginPage() {
+  const pendingRegistration = JSON.parse(
+    localStorage.getItem("mau_pending_registration") || "null",
+  );
+  const [email, setEmail] = useState(
+    pendingRegistration?.email || "staff@mau.edu.ng",
+  );
+  const [password, setPassword] = useState("password");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const accountCreated = location.state?.accountCreated;
+  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!email || !password) return setError("Enter your email and password.");
+    login(email, password);
+    navigate("/dashboard");
+  };
+
+  return (
+    <main className="login-shell">
+      <section className="login-brand">
+        <img src="/mau-logo.png" alt="MAU" />
+        <div>
+          <span>Modibbo Adama University</span>
+          <strong>Clinic Management System</strong>
+        </div>
+      </section>
+      <form className="login-card" onSubmit={submit}>
+        {accountCreated && <div className="success-banner"><span>Account created. You can now sign in.</span></div>}
+        <div className="login-heading">
+          <div className="login-icon"><LockKeyhole size={22} /></div>
+          <h1>Welcome back</h1>
+          <p>Sign in to access the clinic portal</p>
+        </div>
+        {error && <div className="form-error">{error}</div>}
+        <label>Staff email
+          <div className="input-with-icon"><Mail size={17} /><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+        </label>
+        <label>Password
+          <div className="input-with-icon">
+            <LockKeyhole size={17} />
+            <input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password">
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+        </label>
+        <div className="login-options"><label><input type="checkbox" /> Remember me</label><button type="button">Forgot password?</button></div>
+        <button className="btn btn-primary login-submit" type="submit">Sign in</button>
+        <p className="login-help">New staff member? <Link to="/register">Create an account</Link></p>
+      </form>
+    </main>
+  );
+}
