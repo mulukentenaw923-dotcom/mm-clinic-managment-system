@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck, Clock3, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, CalendarCheck, Clock3, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function HomePage() {
@@ -14,12 +14,13 @@ export default function HomePage() {
             <Link className="btn btn-outline" to="/services">Explore Services</Link>
           </div>
         </div>
-        <div className="hero-panel">
-          <div className="hero-panel-icon"><Stethoscope size={44} /></div>
-          <strong>Open Monday–Friday</strong>
-          <span>8:00 AM — 4:00 PM</span>
-          <div className="status-pill"><span /> Clinic is open</div>
-        </div>
+        <figure className="hero-photo">
+          <img
+            src="/mau-campus.png"
+            alt="Modibbo Adama University campus buildings and grounds"
+          />
+          <figcaption>Modibbo Adama University</figcaption>
+        </figure>
       </section>
       <section className="feature-grid">
         {[
