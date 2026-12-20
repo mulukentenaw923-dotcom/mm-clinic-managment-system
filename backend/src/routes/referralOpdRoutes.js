@@ -13,7 +13,11 @@ referrals.use(authenticate);
 referrals.get("/", asyncHandler(listReferrals));
 referrals.post(
   "/",
+<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Emergency", "Card Room"),
+=======
+  allowRoles("Admin", "Clinic Head", "Emergency", "Card Room"),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("visitId").isUUID(),
   body("destination").trim().notEmpty().isLength({ max: 180 }),
   body("reason").trim().notEmpty().isLength({ max: 5000 }),

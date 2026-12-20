@@ -21,7 +21,11 @@ router.post(
 );
 router.patch(
   "/:id",
+<<<<<<< HEAD
   param("id").isInt({ min: 1 }).toInt(),
+=======
+  param("id").isUUID(),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("name").optional().trim().isLength({ min: 2, max: 120 }),
   body("email").optional().isEmail().normalizeEmail(),
   body("password").optional().isLength({ min: 8, max: 72 }),

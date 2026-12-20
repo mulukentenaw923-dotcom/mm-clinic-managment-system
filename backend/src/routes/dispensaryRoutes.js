@@ -13,7 +13,11 @@ router.use(authenticate);
 router.get("/prescriptions", asyncHandler(listPrescriptions));
 router.post(
   "/prescriptions",
+<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Emergency"),
+=======
+  allowRoles("Admin", "Clinic Head", "Emergency"),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("visitId").isUUID(),
   body("medication").trim().notEmpty().isLength({ max: 160 }),
   body("quantity").isInt({ min: 1 }),
@@ -24,7 +28,11 @@ router.post(
 );
 router.post(
   "/dispense",
+<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Dispensary", "Drug Store"),
+=======
+  allowRoles("Admin", "Clinic Head", "Dispensary", "Drug Store"),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("prescriptionId").isUUID(),
   validateRequest,
   asyncHandler(dispensePrescription),

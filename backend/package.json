@@ -8,7 +8,10 @@
     "start": "node src/server.js",
     "check": "node --check src/server.js",
     "test": "node --test",
+<<<<<<< HEAD
     "migrate:users": "node src/scripts/migrateUsers.js",
+=======
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
     "create-admin": "node src/scripts/createAdmin.js"
   },
   "dependencies": {

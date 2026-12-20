@@ -11,7 +11,11 @@ router.use(authenticate);
 router.get("/", asyncHandler(listStock));
 router.post(
   "/",
+<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Drug Store"),
+=======
+  allowRoles("Admin", "Clinic Head", "Drug Store"),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("name").trim().notEmpty().isLength({ max: 160 }),
   body("batchNumber").trim().notEmpty().isLength({ max: 80 }),
   body("quantity").isInt({ min: 0 }),
@@ -23,7 +27,11 @@ router.post(
 );
 router.patch(
   "/:id",
+<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Drug Store"),
+=======
+  allowRoles("Admin", "Clinic Head", "Drug Store"),
+>>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   param("id").isUUID(),
   body("quantity").optional().isInt({ min: 0 }),
   body("reorderLevel").optional().isInt({ min: 0 }),
