@@ -7,11 +7,7 @@ import { validateRequest } from "../middleware/validateRequest.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
-<<<<<<< HEAD
 router.use(authenticate, allowRoles("Admin", "Doctor", "Clinic Head"));
-=======
-router.use(authenticate, allowRoles("Admin", "Clinic Head"));
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
 router.get(
   "/",
   query("from").optional().isISO8601(),

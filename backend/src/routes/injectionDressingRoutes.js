@@ -13,11 +13,7 @@ router.use(authenticate);
 router.get("/records", asyncHandler(listProcedureRecords));
 router.post(
   "/records",
-<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Emergency", "Injection / Dressing", "Injection & Dressing"),
-=======
-  allowRoles("Admin", "Clinic Head", "Emergency", "Injection & Dressing"),
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   body("visitId").isUUID(),
   body("procedure").trim().notEmpty().isLength({ max: 160 }),
   body("notes").optional().trim().isLength({ max: 5000 }),
@@ -26,11 +22,7 @@ router.post(
 );
 router.patch(
   "/records/:id",
-<<<<<<< HEAD
   allowRoles("Admin", "Doctor", "Clinic Head", "Injection / Dressing", "Injection & Dressing"),
-=======
-  allowRoles("Admin", "Clinic Head", "Injection & Dressing"),
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   param("id").isUUID(),
   body("status").isIn(["Waiting", "Completed"]),
   body("notes").optional().trim().isLength({ max: 5000 }),

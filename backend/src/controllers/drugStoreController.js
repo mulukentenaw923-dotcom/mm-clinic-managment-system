@@ -9,7 +9,16 @@ export async function listStock(req, res) {
 }
 
 export async function addStock(req, res) {
-  const item = await DrugItem.create(req.body);
+  const {
+    name, batchNumber, quantity, reorderLevel, expiryDate,
+  } = req.body;
+  const item = await DrugItem.create({
+    name,
+    batchNumber,
+    quantity,
+    reorderLevel,
+    expiryDate,
+  });
   return res.status(201).json({ item });
 }
 

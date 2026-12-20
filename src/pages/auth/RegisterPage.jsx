@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
-<<<<<<< HEAD
 import { register as registerRequest } from "../../api/authApi";
-=======
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
@@ -15,23 +12,15 @@ export default function RegisterPage() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-<<<<<<< HEAD
   const [isSubmitting, setIsSubmitting] = useState(false);
-=======
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   const navigate = useNavigate();
 
   const update = (event) =>
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
-<<<<<<< HEAD
   const submit = async (event) => {
     event.preventDefault();
     setError("");
-=======
-  const submit = (event) => {
-    event.preventDefault();
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
     if (!form.name.trim() || !form.email.trim() || !form.password) {
       return setError("Complete all required fields.");
     }
@@ -42,7 +31,6 @@ export default function RegisterPage() {
       return setError("Passwords do not match.");
     }
 
-<<<<<<< HEAD
     setIsSubmitting(true);
     try {
       await registerRequest({
@@ -63,13 +51,6 @@ export default function RegisterPage() {
     } finally {
       setIsSubmitting(false);
     }
-=======
-    localStorage.setItem(
-      "mau_pending_registration",
-      JSON.stringify({ name: form.name.trim(), email: form.email.trim() }),
-    );
-    navigate("/login", { state: { accountCreated: true } });
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
   };
 
   return (
@@ -131,13 +112,9 @@ export default function RegisterPage() {
             />
           </div>
         </label>
-<<<<<<< HEAD
         <button className="btn btn-primary login-submit" type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Creating account..." : "Create account"}
         </button>
-=======
-        <button className="btn btn-primary login-submit" type="submit">Create account</button>
->>>>>>> 6a0c6977ae348d2df85b2850f0d4ec8b4aea11bd
         <p className="login-help">Already have an account? <Link to="/login">Sign in</Link></p>
       </form>
     </main>
