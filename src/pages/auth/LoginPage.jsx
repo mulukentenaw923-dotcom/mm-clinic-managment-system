@@ -72,6 +72,7 @@ export default function LoginPage() {
           {isSubmitting ? "Signing in..." : "Sign in"}
         </button>
         <p className="login-help">New staff member? <Link to="/register">Create an account</Link></p>
+        <p className="login-help"><Link to="/">Back to Home page</Link></p>
       </form>
     </main>
   );
